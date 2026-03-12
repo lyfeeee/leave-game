@@ -1,0 +1,37 @@
+local player = game.Players.LocalPlayer
+local gui = Instance.new("ScreenGui")
+gui.Name = "LeaveButtonGUI"
+gui.ResetOnSpawn = false
+gui.Parent = game:GetService("CoreGui")
+
+-- Button
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0, 45, 0, 45)
+button.Position = UDim2.new(0, 15, 0, 15)
+button.BackgroundColor3 = Color3.fromRGB(200, 30, 30)
+button.Text = "Leave"
+button.TextColor3 = Color3.fromRGB(255,255,255)
+button.TextScaled = false
+button.TextSize = 14
+button.Font = Enum.Font.GothamBold
+button.Parent = gui
+
+-- Rounded shape
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(1,0)
+corner.Parent = button
+
+-- Text outline
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(0,0,0)
+stroke.Thickness = 2
+stroke.Parent = button
+
+-- Make draggable
+button.Active = true
+button.Draggable = true
+
+-- Leave game
+button.MouseButton1Click:Connect(function()
+    game:Shutdown()
+end)
